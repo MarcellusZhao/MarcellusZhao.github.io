@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="ttab-title ttab-desc">
+  <title id="ttab-title">On Pitfalls of Test-Time Adaptation — Decision boundary drift</title>
+  <desc id="ttab-desc">Illustrative example with synthetic points. A shift moves four blue circles across the original boundary. Adaptation corrects them. The batch changes from five circles and five squares to nine circles and one square. These ten samples are highlighted before the decision boundary drifts. Eight orange squares are now misclassified. Rings indicate errors.</desc>
+  <style>
+    .ttab-field { fill: #e1f1f9; stroke: #203d53; stroke-width: 4.6; }
+    .ttab-base { fill: #fff0df; }
+    .ttab-blue { color: #117abb; }
+    .ttab-orange { color: #eb682e; }
+    .ttab-ink { color: #203d53; }
+    .ttab-freeze { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .ttab-loop { display: none; }
+      .ttab-freeze { display: inline; }
+    }
+  </style>
+  <defs>
+    <clipPath id="ttab-frame"><rect width="400" height="300"/></clipPath>
+    <pattern id="ttab-paper" patternUnits="userSpaceOnUse" width="20" height="20">
+      <circle cx="10" cy="10" r="1" fill="#314f67" opacity=".16"/>
+    </pattern>
+    <circle id="ttab-dot" transform="scale(1 1.388889)" r="9.6" fill="currentColor" stroke="white" stroke-width="1.8"/>
+    <rect id="ttab-tile" transform="scale(1 1.388889)" x="-8.9" y="-8.9" width="17.8" height="17.8" rx="3" fill="currentColor" stroke="white" stroke-width="1.8"/>
+    <circle id="ttab-error" transform="scale(1 1.388889)" r="14.8" stroke="currentColor" fill="none" stroke-width="3.3"/>
+    <path id="ttab-reference" d="M244 0 C247 100 94 200 90 300" stroke="currentColor" stroke-width="2.7" stroke-dasharray="7 7" stroke-linecap="round" fill="none" opacity=".56"/>
+    <clipPath id="ttab-batch-window"><rect width="400" height="42"/></clipPath>
+    <g id="ttab-balanced" fill="currentColor">
+      <g class="ttab-blue">
+      <circle cx="109" cy="21" r="11"/>
+      <circle cx="138" cy="21" r="11"/>
+      <circle cx="167" cy="21" r="11"/>
+      <circle cx="196" cy="21" r="11"/>
+      <circle cx="225" cy="21" r="11"/>
+      </g>
+      <g class="ttab-orange">
+      <rect x="244" y="11" width="20" height="20" rx="3"/>
+      <rect x="273" y="11" width="20" height="20" rx="3"/>
+      <rect x="302" y="11" width="20" height="20" rx="3"/>
+      <rect x="331" y="11" width="20" height="20" rx="3"/>
+      <rect x="360" y="11" width="20" height="20" rx="3"/>
+      </g>
+    </g>
+    <g id="ttab-imbalanced" fill="currentColor">
+      <g class="ttab-blue">
+      <circle cx="109" cy="21" r="11"/>
+      <circle cx="138" cy="21" r="11"/>
+      <circle cx="167" cy="21" r="11"/>
+      <circle cx="196" cy="21" r="11"/>
+      <circle cx="225" cy="21" r="11"/>
+      <circle cx="254" cy="21" r="11"/>
+      <circle cx="283" cy="21" r="11"/>
+      <circle cx="312" cy="21" r="11"/>
+      <circle cx="341" cy="21" r="11"/>
+      </g>
+      <g class="ttab-orange">
+      <rect x="360" y="11" width="20" height="20" rx="3"/>
+      </g>
+    </g>
+    <g id="ttab-batch-points">
+      <g class="ttab-blue">
+        <use xlink:href="#ttab-dot" x="59" y="54"/>
+        <use xlink:href="#ttab-dot" x="98" y="81"/>
+        <use xlink:href="#ttab-dot" x="109" y="32"/>
+        <use xlink:href="#ttab-dot" x="130" y="97"/>
+        <use xlink:href="#ttab-dot" x="195" y="74"/>
+        <use xlink:href="#ttab-dot" x="160" y="121"/>
+        <use xlink:href="#ttab-dot" x="117" y="169"/>
+        <use xlink:href="#ttab-dot" x="65" y="191"/>
+        <use xlink:href="#ttab-dot" x="29" y="242"/>
+      </g>
+      <g class="ttab-orange">
+        <use xlink:href="#ttab-tile" x="282" y="202"/>
+      </g>
+    </g>
+    <g id="ttab-other-points">
+      <g class="ttab-blue">
+        <use xlink:href="#ttab-dot" x="32" y="97"/>
+        <use xlink:href="#ttab-dot" x="63" y="120"/>
+        <use xlink:href="#ttab-dot" x="134" y="59"/>
+        <use xlink:href="#ttab-dot" x="159" y="31"/>
+        <use xlink:href="#ttab-dot" x="100" y="127"/>
+        <use xlink:href="#ttab-dot" x="48" y="156"/>
+        <use xlink:href="#ttab-dot" x="28" y="199"/>
+        <use xlink:href="#ttab-dot" x="211" y="37"/>
+        <use xlink:href="#ttab-dot" x="82" y="157"/>
+      </g>
+      <g class="ttab-orange">
+        <use xlink:href="#ttab-tile" x="299" y="52"/>
+        <use xlink:href="#ttab-tile" x="249" y="94"/>
+        <use xlink:href="#ttab-tile" x="313" y="104"/>
+        <use xlink:href="#ttab-tile" x="221" y="129"/>
+        <use xlink:href="#ttab-tile" x="290" y="131"/>
+        <use xlink:href="#ttab-tile" x="310" y="161"/>
+        <use xlink:href="#ttab-tile" x="180" y="172"/>
+        <use xlink:href="#ttab-tile" x="238" y="174"/>
+        <use xlink:href="#ttab-tile" x="207" y="201"/>
+        <use xlink:href="#ttab-tile" x="153" y="219"/>
+        <use xlink:href="#ttab-tile" x="265" y="231"/>
+        <use xlink:href="#ttab-tile" x="315" y="241"/>
+        <use xlink:href="#ttab-tile" x="181" y="248"/>
+        <use xlink:href="#ttab-tile" x="130" y="262"/>
+        <use xlink:href="#ttab-tile" x="214" y="274"/>
+        <use xlink:href="#ttab-tile" x="271" y="267"/>
+        <use xlink:href="#ttab-tile" x="320" y="197"/>
+      </g>
+    </g>
+  </defs>
+  <!-- The incoming batch changes before the decision boundary moves. -->
+  <rect width="400" height="300" fill="#fffdf7"/>
+  <g class="ttab-ink" clip-path="url(#ttab-batch-window)">
+    <text x="13" y="29" font-family="Helvetica Neue, Arial, sans-serif" font-size="23" font-weight="500" fill="currentColor" lang="en">Batch</text>
+    <g class="ttab-loop">
+      <animateTransform attributeName="transform" type="translate" dur="10s" repeatCount="indefinite" keyTimes="0;.50;.54;.955;.99;1" values="0 0;0 0;0 -42;0 -42;0 0;0 0"/>
+      <use xlink:href="#ttab-balanced"/>
+      <use xlink:href="#ttab-imbalanced" y="42"/>
+    </g>
+    <use class="ttab-freeze" xlink:href="#ttab-imbalanced"/>
+  </g>
+  <g transform="translate(0 42) scale(1 .72)">
+  <rect width="400" height="300" class="ttab-base"/>
+  <!-- Timings in seconds: shift 1.1–2.75, correction 3.45–4.85,
+       imbalanced batch 5–6.45, drift 6.45–8.3, hold until 9.55, then reset. -->
+  <g class="ttab-loop ttab-ink" clip-path="url(#ttab-frame)">
+    <path class="ttab-field" d="M244 0 C247 100 94 200 90 300 V324 H-24 V-24 H244 Z">
+      <animate attributeName="d" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="10s" repeatCount="indefinite" keyTimes="0;0.345;0.4845;0.645;0.83;0.955;1" values="M244 0 C247 100 94 200 90 300 V324 H-24 V-24 H244 Z;M244 0 C247 100 94 200 90 300 V324 H-24 V-24 H244 Z;M302 0 C305 100 152 200 148 300 V324 H-24 V-24 H302 Z;M302 0 C305 100 152 200 148 300 V324 H-24 V-24 H302 Z;M350 0 C280 100 423 200 175 300 V324 H-24 V-24 H350 Z;M350 0 C280 100 423 200 175 300 V324 H-24 V-24 H350 Z;M244 0 C247 100 94 200 90 300 V324 H-24 V-24 H244 Z"/>
+    </path>
+    <rect width="400" height="300" fill="url(#ttab-paper)"/>
+    <g opacity="0">
+      <use xlink:href="#ttab-reference"/>
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.345;0.3884;0.955;0.993;1" values="0;0;1;1;0;0"/>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="10s" repeatCount="indefinite" keyTimes="0;0.11;0.2745;0.955;1" values="0;0;58;58;0"/>
+      <!-- Highlight the 9 blue circles and 1 orange square in the new batch. -->
+      <g>
+        <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;.50;.54;.628;.665;1" values="1;1;.16;.16;1;1"/>
+        <use xlink:href="#ttab-other-points"/>
+      </g>
+      <use xlink:href="#ttab-batch-points"/>
+      <!-- Each ring switches at its point's crossing of the cubic boundary. -->
+      <g opacity="0"><use xlink:href="#ttab-error" x="195" y="74"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.18473;0.19413;0.412425;0.421725;1" values="0;0;1;1;0;0"/></g>
+      <g opacity="0"><use xlink:href="#ttab-error" x="160" y="121"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.191623;0.201023;0.406535;0.415835;1" values="0;0;1;1;0;0"/></g>
+      <g opacity="0"><use xlink:href="#ttab-error" x="117" y="169"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.202747;0.212147;0.39708;0.40638;1" values="0;0;1;1;0;0"/></g>
+      <g opacity="0"><use xlink:href="#ttab-error" x="211" y="37"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.1852;0.1946;0.412115;0.421415;1" values="0;0;1;1;0;0"/></g>
+      <g opacity="0"><use xlink:href="#ttab-error" x="249" y="94"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.749794;0.756955;0.9707;0.9767;1" values="0;0;1;1;0;0"/></g>
+      <g opacity="0"><use xlink:href="#ttab-error" x="221" y="129"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.724252;0.731413;0.9768;0.9828;1" values="0;0;1;1;0;0"/></g>
+      <g opacity="0"><use xlink:href="#ttab-error" x="180" y="172"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.703723;0.710885;0.9818;0.9878;1" values="0;0;1;1;0;0"/></g>
+      <g opacity="0"><use xlink:href="#ttab-error" x="238" y="174"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.762087;0.769249;0.9677;0.9737;1" values="0;0;1;1;0;0"/></g>
+      <g opacity="0"><use xlink:href="#ttab-error" x="207" y="201"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.745139;0.7523;0.9718;0.9778;1" values="0;0;1;1;0;0"/></g>
+      <g opacity="0"><use xlink:href="#ttab-error" x="153" y="219"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.707542;0.714704;0.9809;0.9869;1" values="0;0;1;1;0;0"/></g>
+      <g opacity="0"><use xlink:href="#ttab-error" x="181" y="248"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.756358;0.76352;0.9691;0.9751;1" values="0;0;1;1;0;0"/></g>
+      <g opacity="0"><use xlink:href="#ttab-error" x="130" y="262"/><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.715658;0.72282;0.978899;0.9849;1" values="0;0;1;1;0;0"/></g>
+    </g>
+  </g>
+  <g class="ttab-freeze ttab-ink" clip-path="url(#ttab-frame)">
+    <path class="ttab-field" d="M350 0 C280 100 423 200 175 300 V324 H-24 V-24 H350 Z"/>
+    <rect width="400" height="300" fill="url(#ttab-paper)"/>
+    <use xlink:href="#ttab-reference"/>
+    <g transform="translate(58)">
+      <use xlink:href="#ttab-other-points"/>
+      <use xlink:href="#ttab-batch-points"/>
+      <use xlink:href="#ttab-error" x="249" y="94"/>
+      <use xlink:href="#ttab-error" x="221" y="129"/>
+      <use xlink:href="#ttab-error" x="180" y="172"/>
+      <use xlink:href="#ttab-error" x="238" y="174"/>
+      <use xlink:href="#ttab-error" x="207" y="201"/>
+      <use xlink:href="#ttab-error" x="153" y="219"/>
+      <use xlink:href="#ttab-error" x="181" y="248"/>
+      <use xlink:href="#ttab-error" x="130" y="262"/>
+    </g>
+  </g>
+  </g>
+  <g class="ttab-ink" fill="currentColor" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="25" font-weight="600" lang="en">
+    <g class="ttab-loop">
+      <text x="200" y="287" opacity="1">No errors<animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.102;0.11;0.991;1" values="1;1;0;0;1"/></text>
+      <text x="200" y="287" opacity="0">The data shift<animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.11;0.118;0.212;0.22;1" values="0;0;1;1;0;0"/></text>
+      <text x="200" y="287" opacity="0">4 errors<animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.22;0.228;0.337;0.345;1" values="0;0;1;1;0;0"/></text>
+      <text x="200" y="287" opacity="0">Adaptation helps<animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.345;0.353;0.492;0.5;1" values="0;0;1;1;0;0"/></text>
+      <text x="200" y="287" opacity="0">Class imbalance<animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.5;0.508;0.637;0.645;1" values="0;0;1;1;0;0"/></text>
+      <text x="200" y="287" opacity="0">Boundary drifts<animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.645;0.653;0.822;0.83;1" values="0;0;1;1;0;0"/></text>
+      <text x="200" y="287" opacity="0">More errors<animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.83;0.838;0.952;0.96;1" values="0;0;1;1;0;0"/></text>
+    </g>
+    <text class="ttab-freeze" x="200" y="287">More errors</text>
+  </g>
+</svg>
